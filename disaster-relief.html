@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Relief - AI for Social Good</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌍</span>
+                <span>AI for Social Good</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="accessibility.html" class="nav-link">Accessibility</a></li>
+                <li><a href="community.html" class="nav-link">Community</a></li>
+                <li><a href="mental-health.html" class="nav-link">Mental Health</a></li>
+                <li><a href="disaster-relief.html" class="nav-link active">Disaster Relief</a></li>
+                <li><a href="misinformation.html" class="nav-link">Fact Check</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Disaster Relief Coordination</h1>
+            <p>Real-time coordination and resource management during emergencies</p>
+        </section>
+
+        <section class="tools-container">
+            <div class="tool-section">
+                <h2>Live Incident Map</h2>
+                <div class="tool-card">
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <div class="incident-marker" style="top: 30%; left: 25%;">
+                                <span class="marker-icon">🔴</span>
+                                <div class="marker-info">Flood - Zone A</div>
+                            </div>
+                            <div class="incident-marker" style="top: 50%; left: 60%;">
+                                <span class="marker-icon">🟠</span>
+                                <div class="marker-info">Earthquake - Zone B</div>
+                            </div>
+                            <div class="incident-marker" style="top: 70%; left: 40%;">
+                                <span class="marker-icon">🟡</span>
+                                <div class="marker-info">Landslide - Zone C</div>
+                            </div>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item"><span class="legend-color" style="background: #ef4444;"></span> Critical</div>
+                            <div class="legend-item"><span class="legend-color" style="background: #f97316;"></span> High</div>
+                            <div class="legend-item"><span class="legend-color" style="background: #eab308;"></span> Medium</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Resource Allocation</h2>
+                <div class="tool-card">
+                    <div class="resource-allocation">
+                        <div class="allocation-input">
+                            <h3>Add Resource</h3>
+                            <select id="resourceType" class="form-control">
+                                <option value="medical">Medical Supplies</option>
+                                <option value="food">Food & Water</option>
+                                <option value="shelter">Shelter Materials</option>
+                                <option value="rescue">Rescue Equipment</option>
+                                <option value="power">Power Generators</option>
+                            </select>
+                            <input type="number" id="resourceQuantity" placeholder="Quantity" class="form-control">
+                            <input type="text" id="resourceLocation" placeholder="Location" class="form-control">
+                            <button class="btn btn-primary" onclick="addResource()">Add Resource</button>
+                        </div>
+                        <div class="allocation-list">
+                            <h3>Active Resources</h3>
+                            <div class="resource-item-card">
+                                <div class="resource-header">
+                                    <strong>Medical Supplies</strong>
+                                    <span class="resource-status">In Transit</span>
+                                </div>
+                                <p>Quantity: 500 units | Location: Zone A</p>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <div class="resource-item-card">
+                                <div class="resource-header">
+                                    <strong>Food & Water</strong>
+                                    <span class="resource-status">Delivered</span>
+                                </div>
+                                <p>Quantity: 1000 units | Location: Zone B</p>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="resource-item-card">
+                                <div class="resource-header">
+                                    <strong>Shelter Materials</strong>
+                                    <span class="resource-status">Pending</span>
+                                </div>
+                                <p>Quantity: 300 units | Location: Zone C</p>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 20%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Volunteer Coordination</h2>
+                <div class="tool-card">
+                    <div class="volunteer-section">
+                        <div class="volunteer-input">
+                            <h3>Register as Volunteer</h3>
+                            <input type="text" id="volunteerName" placeholder="Full Name" class="form-control">
+                            <input type="email" id="volunteerEmail" placeholder="Email" class="form-control">
+                            <select id="volunteerSkill" class="form-control">
+                                <option value="medical">Medical Professional</option>
+                                <option value="logistics">Logistics</option>
+                                <option value="rescue">Rescue & Recovery</option>
+                                <option value="communication">Communication</option>
+                                <option value="general">General Support</option>
+                            </select>
+                            <input type="text" id="volunteerLocation" placeholder="Available Location" class="form-control">
+                            <button class="btn btn-primary" onclick="registerVolunteer()">Register</button>
+                        </div>
+                        <div class="volunteer-list">
+                            <h3>Active Volunteers</h3>
+                            <div class="volunteer-card">
+                                <div class="volunteer-info">
+                                    <strong>Dr. Sarah Johnson</strong>
+                                    <span class="skill-badge">Medical Professional</span>
+                                </div>
+                                <p>Zone A - 8 hours available</p>
+                                <button class="btn btn-secondary" onclick="assignVolunteer()">Assign Task</button>
+                            </div>
+                            <div class="volunteer-card">
+                                <div class="volunteer-info">
+                                    <strong>James Chen</strong>
+                                    <span class="skill-badge">Logistics</span>
+                                </div>
+                                <p>Zone B - 12 hours available</p>
+                                <button class="btn btn-secondary" onclick="assignVolunteer()">Assign Task</button>
+                            </div>
+                            <div class="volunteer-card">
+                                <div class="volunteer-info">
+                                    <strong>Maria Rodriguez</strong>
+                                    <span class="skill-badge">Rescue & Recovery</span>
+                                </div>
+                                <p>Zone C - 10 hours available</p>
+                                <button class="btn btn-secondary" onclick="assignVolunteer()">Assign Task</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Emergency Alerts</h2>
+                <div class="tool-card">
+                    <div class="alerts-container">
+                        <div class="alert-item alert-critical">
+                            <strong>Critical Alert</strong>
+                            <p>Flooding in Zone A - Immediate evacuation required. 500+ people affected.</p>
+                            <small>5 minutes ago</small>
+                        </div>
+                        <div class="alert-item alert-high">
+                            <strong>High Priority</strong>
+                            <p>Medical supplies urgently needed in Zone B. Hospital capacity at 95%.</p>
+                            <small>15 minutes ago</small>
+                        </div>
+                        <div class="alert-item alert-medium">
+                            <strong>Update</strong>
+                            <p>Shelter setup in Zone C progressing. 200 people accommodated so far.</p>
+                            <small>30 minutes ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 AI for Social Good. Making technology accessible to everyone.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

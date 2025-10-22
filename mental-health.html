@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Support - AI for Social Good</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌍</span>
+                <span>AI for Social Good</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="accessibility.html" class="nav-link">Accessibility</a></li>
+                <li><a href="community.html" class="nav-link">Community</a></li>
+                <li><a href="mental-health.html" class="nav-link active">Mental Health</a></li>
+                <li><a href="disaster-relief.html" class="nav-link">Disaster Relief</a></li>
+                <li><a href="misinformation.html" class="nav-link">Fact Check</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Mental Health Support</h1>
+            <p>AI-powered wellness coaching and mental health resources</p>
+        </section>
+
+        <section class="tools-container">
+            <div class="tool-section">
+                <h2>Mood Tracker</h2>
+                <div class="tool-card">
+                    <div class="mood-tracker">
+                        <div class="mood-input">
+                            <p>How are you feeling today?</p>
+                            <div class="mood-buttons">
+                                <button class="mood-btn" onclick="recordMood('terrible')" data-mood="terrible">😢 Terrible</button>
+                                <button class="mood-btn" onclick="recordMood('sad')" data-mood="sad">😔 Sad</button>
+                                <button class="mood-btn" onclick="recordMood('neutral')" data-mood="neutral">😐 Neutral</button>
+                                <button class="mood-btn" onclick="recordMood('good')" data-mood="good">🙂 Good</button>
+                                <button class="mood-btn" onclick="recordMood('excellent')" data-mood="excellent">😄 Excellent</button>
+                            </div>
+                            <textarea id="moodNotes" placeholder="Add notes about your day..." rows="4" class="form-control"></textarea>
+                            <button class="btn btn-primary" onclick="saveMoodEntry()">Save Entry</button>
+                        </div>
+                        <div class="mood-history">
+                            <h3>Mood History (Last 7 Days)</h3>
+                            <div id="moodChart" class="chart-container">
+                                <div class="mood-bar">
+                                    <span>Mon</span>
+                                    <div class="bar" style="height: 60%; background: #fbbf24;"></div>
+                                </div>
+                                <div class="mood-bar">
+                                    <span>Tue</span>
+                                    <div class="bar" style="height: 70%; background: #34d399;"></div>
+                                </div>
+                                <div class="mood-bar">
+                                    <span>Wed</span>
+                                    <div class="bar" style="height: 50%; background: #fbbf24;"></div>
+                                </div>
+                                <div class="mood-bar">
+                                    <span>Thu</span>
+                                    <div class="bar" style="height: 80%; background: #34d399;"></div>
+                                </div>
+                                <div class="mood-bar">
+                                    <span>Fri</span>
+                                    <div class="bar" style="height: 75%; background: #34d399;"></div>
+                                </div>
+                                <div class="mood-bar">
+                                    <span>Sat</span>
+                                    <div class="bar" style="height: 85%; background: #10b981;"></div>
+                                </div>
+                                <div class="mood-bar">
+                                    <span>Sun</span>
+                                    <div class="bar" style="height: 70%; background: #34d399;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>AI Wellness Coach</h2>
+                <div class="tool-card">
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message bot-message">
+                                <p>Hello! I'm your AI Wellness Coach. How can I help you today? You can talk about stress, anxiety, sleep, or any wellness concerns.</p>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="Type your message..." class="form-control">
+                            <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Wellness Resources</h2>
+                <div class="tool-card">
+                    <div class="resources-grid">
+                        <div class="resource-item">
+                            <h3>Meditation & Mindfulness</h3>
+                            <ul>
+                                <li>10-minute guided meditation</li>
+                                <li>Breathing exercises</li>
+                                <li>Mindfulness practices</li>
+                                <li>Sleep stories</li>
+                            </ul>
+                            <button class="btn btn-secondary" onclick="navigateTo('#')">Start Session</button>
+                        </div>
+                        <div class="resource-item">
+                            <h3>Stress Management</h3>
+                            <ul>
+                                <li>Stress relief techniques</li>
+                                <li>Progressive relaxation</li>
+                                <li>Yoga sessions</li>
+                                <li>Journaling prompts</li>
+                            </ul>
+                            <button class="btn btn-secondary" onclick="navigateTo('#')">Explore</button>
+                        </div>
+                        <div class="resource-item">
+                            <h3>Sleep Support</h3>
+                            <ul>
+                                <li>Sleep hygiene tips</li>
+                                <li>Bedtime routines</li>
+                                <li>Relaxation sounds</li>
+                                <li>Sleep tracking</li>
+                            </ul>
+                            <button class="btn btn-secondary" onclick="navigateTo('#')">Learn More</button>
+                        </div>
+                        <div class="resource-item">
+                            <h3>Professional Help</h3>
+                            <ul>
+                                <li>Find therapists</li>
+                                <li>Crisis hotlines</li>
+                                <li>Support groups</li>
+                                <li>Emergency resources</li>
+                            </ul>
+                            <button class="btn btn-secondary" onclick="navigateTo('#')">Get Help</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Coping Strategies</h2>
+                <div class="tool-card">
+                    <div class="strategies-list">
+                        <div class="strategy-item">
+                            <h3>5-4-3-2-1 Grounding Technique</h3>
+                            <p>Notice 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. This helps bring you back to the present moment.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <h3>Box Breathing</h3>
+                            <p>Breathe in for 4 counts, hold for 4, exhale for 4, hold for 4. Repeat 5 times to calm your nervous system.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <h3>Progressive Muscle Relaxation</h3>
+                            <p>Tense and release each muscle group for 5 seconds. Start from toes and work up to head.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <h3>Positive Affirmations</h3>
+                            <p>Repeat positive statements daily: "I am capable," "I am worthy," "I can handle this."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 AI for Social Good. Making technology accessible to everyone.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

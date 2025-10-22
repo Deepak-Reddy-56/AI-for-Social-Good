@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misinformation Detection - AI for Social Good</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌍</span>
+                <span>AI for Social Good</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="accessibility.html" class="nav-link">Accessibility</a></li>
+                <li><a href="community.html" class="nav-link">Community</a></li>
+                <li><a href="mental-health.html" class="nav-link">Mental Health</a></li>
+                <li><a href="disaster-relief.html" class="nav-link">Disaster Relief</a></li>
+                <li><a href="misinformation.html" class="nav-link active">Fact Check</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Misinformation Detection</h1>
+            <p>AI-powered fact-checking and source verification</p>
+        </section>
+
+        <section class="tools-container">
+            <div class="tool-section">
+                <h2>Claim Verification</h2>
+                <div class="tool-card">
+                    <div class="verification-container">
+                        <div class="verification-input">
+                            <textarea id="claimInput" placeholder="Enter a claim or statement to verify..." rows="6" class="form-control"></textarea>
+                            <button class="btn btn-primary" onclick="verifyClaim()">Check Claim</button>
+                        </div>
+                        <div class="verification-output">
+                            <h3>Verification Result</h3>
+                            <div id="verificationResult" class="output-box">
+                                <p>Enter a claim to see verification results...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Source Analysis</h2>
+                <div class="tool-card">
+                    <div class="source-analysis">
+                        <div class="source-input">
+                            <input type="url" id="sourceUrl" placeholder="Enter URL to analyze..." class="form-control">
+                            <button class="btn btn-primary" onclick="analyzeSource()">Analyze Source</button>
+                        </div>
+                        <div class="source-results">
+                            <h3>Source Credibility</h3>
+                            <div class="credibility-card">
+                                <div class="credibility-score">
+                                    <div class="score-circle" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">
+                                        <span>92%</span>
+                                    </div>
+                                    <p>High Credibility</p>
+                                </div>
+                                <div class="credibility-details">
+                                    <div class="detail-item">
+                                        <strong>Domain Authority:</strong> Established news organization
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Fact-Check History:</strong> 98% accuracy rate
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Bias Detection:</strong> Minimal bias detected
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Last Updated:</strong> 2 hours ago
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Trending Debunks</h2>
+                <div class="tool-card">
+                    <div class="debunks-container">
+                        <div class="debunk-item">
+                            <div class="debunk-header">
+                                <h3>Claim: "5G causes COVID-19"</h3>
+                                <span class="debunk-status false">FALSE</span>
+                            </div>
+                            <p><strong>Fact:</strong> COVID-19 is caused by the SARS-CoV-2 virus. 5G networks cannot transmit viruses. This claim has been debunked by WHO, CDC, and scientific experts worldwide.</p>
+                            <div class="debunk-sources">
+                                <strong>Sources:</strong>
+                                <a href="#">WHO Statement</a>
+                                <a href="#">CDC Fact Check</a>
+                                <a href="#">Scientific Study</a>
+                            </div>
+                        </div>
+
+                        <div class="debunk-item">
+                            <div class="debunk-header">
+                                <h3>Claim: "Vaccines contain microchips"</h3>
+                                <span class="debunk-status false">FALSE</span>
+                            </div>
+                            <p><strong>Fact:</strong> Vaccines do not contain microchips. This conspiracy theory has been thoroughly investigated and debunked by health organizations, scientists, and independent fact-checkers.</p>
+                            <div class="debunk-sources">
+                                <strong>Sources:</strong>
+                                <a href="#">Snopes Fact Check</a>
+                                <a href="#">FactCheck.org</a>
+                                <a href="#">Reuters Investigation</a>
+                            </div>
+                        </div>
+
+                        <div class="debunk-item">
+                            <div class="debunk-header">
+                                <h3>Claim: "Climate change is not real"</h3>
+                                <span class="debunk-status false">FALSE</span>
+                            </div>
+                            <p><strong>Fact:</strong> Climate change is real and well-documented. 97% of climate scientists agree that human activities are causing global warming. Evidence includes rising temperatures, melting ice, and sea level rise.</p>
+                            <div class="debunk-sources">
+                                <strong>Sources:</strong>
+                                <a href="#">NASA Climate Data</a>
+                                <a href="#">IPCC Report</a>
+                                <a href="#">Scientific Consensus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Red Flags Detector</h2>
+                <div class="tool-card">
+                    <div class="red-flags-container">
+                        <div class="flag-category">
+                            <h3>Common Red Flags</h3>
+                            <ul class="flags-list">
+                                <li>
+                                    <strong>Sensational Headlines:</strong>
+                                    <p>All caps, excessive punctuation, or extreme claims designed to provoke emotion</p>
+                                </li>
+                                <li>
+                                    <strong>No Author Attribution:</strong>
+                                    <p>Articles without clear author information or credentials</p>
+                                </li>
+                                <li>
+                                    <strong>Lack of Sources:</strong>
+                                    <p>Claims made without citations or links to credible sources</p>
+                                </li>
+                                <li>
+                                    <strong>Poor Grammar/Spelling:</strong>
+                                    <p>Multiple errors suggesting lack of professional editing</p>
+                                </li>
+                                <li>
+                                    <strong>Outdated Information:</strong>
+                                    <p>No publication date or using old data to support current claims</p>
+                                </li>
+                                <li>
+                                    <strong>Emotional Manipulation:</strong>
+                                    <p>Using fear, anger, or outrage to bypass critical thinking</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 AI for Social Good. Making technology accessible to everyone.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

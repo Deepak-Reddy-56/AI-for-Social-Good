@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inclusive Community - AI for Social Good</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌍</span>
+                <span>AI for Social Good</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="accessibility.html" class="nav-link">Accessibility</a></li>
+                <li><a href="community.html" class="nav-link active">Community</a></li>
+                <li><a href="mental-health.html" class="nav-link">Mental Health</a></li>
+                <li><a href="disaster-relief.html" class="nav-link">Disaster Relief</a></li>
+                <li><a href="misinformation.html" class="nav-link">Fact Check</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Inclusive Community Platform</h1>
+            <p>Connect globally with real-time translation and cultural adaptation</p>
+        </section>
+
+        <section class="tools-container">
+            <div class="tool-section">
+                <h2>Real-Time Translation</h2>
+                <div class="tool-card">
+                    <div class="tool-input">
+                        <textarea id="sourceText" placeholder="Enter text to translate..." rows="6"></textarea>
+                        <div class="translation-controls">
+                            <select id="sourceLang" class="form-control" onchange="updateTranslation()">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="zh">Chinese</option>
+                                <option value="ja">Japanese</option>
+                                <option value="ar">Arabic</option>
+                                <option value="hi">Hindi</option>
+                                <option value="pt">Portuguese</option>
+                                <option value="ru">Russian</option>
+                            </select>
+                            <span class="arrow">→</span>
+                            <select id="targetLang" class="form-control" onchange="updateTranslation()">
+                                <option value="es">Spanish</option>
+                                <option value="en">English</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="zh">Chinese</option>
+                                <option value="ja">Japanese</option>
+                                <option value="ar">Arabic</option>
+                                <option value="hi">Hindi</option>
+                                <option value="pt">Portuguese</option>
+                                <option value="ru">Russian</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="translateText()">Translate</button>
+                    </div>
+                    <div class="tool-output">
+                        <h3>Translation</h3>
+                        <div id="translationOutput" class="output-box">
+                            <p>Translation will appear here...</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="copyToClipboard('translationOutput')">Copy Translation</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Community Forum</h2>
+                <div class="tool-card">
+                    <div class="forum-container">
+                        <div class="forum-input">
+                            <input type="text" id="forumName" placeholder="Your name..." class="form-control">
+                            <select id="forumLanguage" class="form-control">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="zh">Chinese</option>
+                            </select>
+                            <textarea id="forumMessage" placeholder="Share your message..." rows="4" class="form-control"></textarea>
+                            <button class="btn btn-primary" onclick="postMessage()">Post Message</button>
+                        </div>
+                        <div class="forum-feed" id="forumFeed">
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <strong>Maria</strong>
+                                    <span class="post-lang">Spanish</span>
+                                </div>
+                                <p>¡Hola a todos! Estoy muy emocionada de ser parte de esta comunidad.</p>
+                                <small>2 hours ago</small>
+                            </div>
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <strong>Ahmed</strong>
+                                    <span class="post-lang">Arabic</span>
+                                </div>
+                                <p>مرحبا بالجميع! أنا سعيد جدا بالانضمام إلى هذه المنصة الرائعة.</p>
+                                <small>1 hour ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Cultural Adaptation Guide</h2>
+                <div class="tool-card">
+                    <div class="adaptation-grid">
+                        <div class="adaptation-item">
+                            <h3>Greetings</h3>
+                            <ul>
+                                <li><strong>English:</strong> Hello, How are you?</li>
+                                <li><strong>Arabic:</strong> السلام عليكم (As-salamu alaikum)</li>
+                                <li><strong>Japanese:</strong> こんにちは (Konnichiwa)</li>
+                                <li><strong>Spanish:</strong> Hola, ¿Cómo estás?</li>
+                            </ul>
+                        </div>
+                        <div class="adaptation-item">
+                            <h3>Holidays & Celebrations</h3>
+                            <ul>
+                                <li>Eid al-Fitr (Islamic)</li>
+                                <li>Diwali (Hindu)</li>
+                                <li>Chinese New Year</li>
+                                <li>Christmas & Easter (Christian)</li>
+                            </ul>
+                        </div>
+                        <div class="adaptation-item">
+                            <h3>Communication Styles</h3>
+                            <ul>
+                                <li>Direct vs. Indirect communication</li>
+                                <li>Formal vs. Informal address</li>
+                                <li>Eye contact norms</li>
+                                <li>Personal space preferences</li>
+                            </ul>
+                        </div>
+                        <div class="adaptation-item">
+                            <h3>Business Etiquette</h3>
+                            <ul>
+                                <li>Meeting protocols</li>
+                                <li>Gift-giving customs</li>
+                                <li>Negotiation styles</li>
+                                <li>Decision-making processes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 AI for Social Good. Making technology accessible to everyone.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

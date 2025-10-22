@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Tools - AI for Social Good</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌍</span>
+                <span>AI for Social Good</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="accessibility.html" class="nav-link active">Accessibility</a></li>
+                <li><a href="community.html" class="nav-link">Community</a></li>
+                <li><a href="mental-health.html" class="nav-link">Mental Health</a></li>
+                <li><a href="disaster-relief.html" class="nav-link">Disaster Relief</a></li>
+                <li><a href="misinformation.html" class="nav-link">Fact Check</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <h1>Accessibility Tools</h1>
+            <p>Making digital content accessible to everyone</p>
+        </section>
+
+        <section class="tools-container">
+            <div class="tool-section">
+                <h2>Live Transcription</h2>
+                <div class="tool-card">
+                    <div class="tool-input">
+                        <textarea id="audioInput" placeholder="Paste audio transcript or speak..." rows="6"></textarea>
+                        <button class="btn btn-primary" onclick="startTranscription()">Start Recording</button>
+                    </div>
+                    <div class="tool-output">
+                        <h3>Transcription Output</h3>
+                        <div id="transcriptionOutput" class="output-box">
+                            <p>Transcription will appear here...</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="copyToClipboard('transcriptionOutput')">Copy Text</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Image Description Generator</h2>
+                <div class="tool-card">
+                    <div class="tool-input">
+                        <input type="file" id="imageInput" accept="image/*" onchange="handleImageUpload(event)">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                    <div class="tool-output">
+                        <h3>AI-Generated Description</h3>
+                        <div id="descriptionOutput" class="output-box">
+                            <p>Image description will appear here...</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="copyToClipboard('descriptionOutput')">Copy Description</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Text-to-Speech</h2>
+                <div class="tool-card">
+                    <div class="tool-input">
+                        <textarea id="textInput" placeholder="Enter text to convert to speech..." rows="6"></textarea>
+                        <div class="speech-controls">
+                            <select id="voiceSelect" class="form-control">
+                                <option value="en-US">English (US)</option>
+                                <option value="en-GB">English (UK)</option>
+                                <option value="es-ES">Spanish</option>
+                                <option value="fr-FR">French</option>
+                                <option value="de-DE">German</option>
+                            </select>
+                            <input type="range" id="speedControl" min="0.5" max="2" step="0.1" value="1" class="form-control">
+                            <span id="speedLabel">Speed: 1x</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="speakText()">Play Audio</button>
+                        <button class="btn btn-secondary" onclick="stopSpeech()">Stop</button>
+                    </div>
+                    <div class="tool-output">
+                        <h3>Audio Player</h3>
+                        <div id="audioPlayer" class="audio-player">
+                            <p>Audio will play here...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <h2>Color Contrast Checker</h2>
+                <div class="tool-card">
+                    <div class="tool-input">
+                        <label>Background Color</label>
+                        <input type="color" id="bgColor" value="#ffffff" onchange="checkContrast()">
+                        <label>Text Color</label>
+                        <input type="color" id="textColor" value="#000000" onchange="checkContrast()">
+                    </div>
+                    <div class="tool-output">
+                        <h3>Contrast Analysis</h3>
+                        <div id="contrastResult" class="output-box">
+                            <p>Select colors to check contrast...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 AI for Social Good. Making technology accessible to everyone.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
